@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌍 Travel Diary</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+</head>
+<body>
+  <div class="navbar">
+    <button class="nav-btn active" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('add-entry')">Add Entry</button>
+    <button class="nav-btn" onclick="showPage('diary')">My Diary</button>
+    <button class="nav-btn" onclick="showPage('gallery')">Gallery</button>
+  </div>
+
+  <!-- Home -->
+  <section id="home" class="page active">
+    <div class="home-content">
+      <h1>Welcome to Your Travel Diary</h1>
+      <p>Capture your adventures, memories, and stories from around the world.</p>
+      <div class="stats">
+        <div class="stat-card"><h2 id="total-trips">0</h2><p>Total Trips</p></div>
+        <div class="stat-card"><h2 id="total-photos">0</h2><p>Photos</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add Entry -->
+  <section id="add-entry" class="page">
+    <div class="form-container">
+      <h2>Add a New Trip</h2>
+      <form id="entry-form">
+        <div class="form-row">
+          <input type="text" id="trip-title" placeholder="Trip Title" required />
+          <input type="text" id="trip-location" placeholder="Location" required />
+        </div>
+
+        <div class="form-row">
+          <input type="date" id="trip-date" required />
+          <textarea id="trip-description" placeholder="Describe your trip..."></textarea>
+        </div>
+
+        <div id="map"></div>
+
+        <input type="file" id="trip-photos" multiple accept="image/*" />
+        <div id="photo-preview" class="photo-preview"></div>
+
+        <button type="submit" class="animated-btn">Save Trip</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Diary -->
+  <section id="diary" class="page scrollable">
+    <h2>My Travel Diary</h2>
+    <div id="trips-container" class="trips-grid"></div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="page">
+    <h2>Gallery</h2>
+    <div id="gallery-container" class="gallery-grid"></div>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
